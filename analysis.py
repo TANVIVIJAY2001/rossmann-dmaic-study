@@ -9,7 +9,9 @@ import pandas as pd
 from scipy import stats
 from sklearn.ensemble import HistGradientBoostingRegressor
 
-DATA = Path(__file__).parent / "data"
+HERE = Path(__file__).resolve().parent
+# Works whether the CSVs sit in a data/ folder or next to this file (e.g. a flat GitHub repo).
+DATA = HERE / "data" if (HERE / "data" / "train.csv.gz").exists() else HERE
 
 
 def load() -> pd.DataFrame:
